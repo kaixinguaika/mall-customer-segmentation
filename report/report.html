@@ -61,6 +61,7 @@
   .small { font-size: 8.6pt; }
   .note { font-size: 8.2pt; border-left: 2pt solid #999; padding-left: 5pt; margin: 5pt 0; }
   code { font-family: Consolas, monospace; font-size: 8.4pt; }
+figure.compact img { width: 92%; }
 </style>
 </head>
 <body>
@@ -189,7 +190,7 @@
 <h3>6.2 Is the solution real?</h3>
 <p>The bootstrap stability is high: the mean adjusted Rand index across 30 resamples is 0.979 (standard deviation 0.025), so a partition learned from a randomly perturbed sample is almost identical to the reference partition. Algorithmic agreement is equally reassuring (Table&nbsp;3, Figure&nbsp;7). Ward hierarchical clustering, which optimises a different objective (minimum-variance merging) finds a partition with ARI 0.942 and essentially the same silhouette, and the Gaussian mixture &mdash; which allows elliptical, overlapping clusters &mdash; reaches ARI 0.957. Three methods with different inductive biases converging on the same partition is much stronger evidence than any single index.</p>
 
-<p>DBSCAN, by contrast, fails (ARI 0.273), and its failure is informative rather than accidental. It recovers only two clusters and flags 11 points as noise, because it defines a cluster as a connected region of high density with a single global radius. Our groups have markedly different densities: the mean 5-nearest-neighbour distance in the standardised plane is 0.115 in the Frugal group but 0.27&ndash;0.29 in the other four. With one global <code>eps</code> a smaller radius turns the sparser groups into noise, while a larger one merges the low-income blocks; 11 points are flagged as noise even at the tuned value. This is exactly the situation in which a partitioning method is the right tool and a density-based method is not, and it justifies the choice made in Section&nbsp;5.1 on empirical rather than stylistic grounds.</p>
+<p>DBSCAN, by contrast, fails (ARI 0.273), and its failure is informative rather than accidental. It recovers only two clusters and flags 11 points as noise, because it defines a cluster as a connected region of high density with a single global radius. Our groups have markedly different densities: the mean 5-nearest-neighbour distance in the standardised plane is 0.115 in the Standard group but 0.27&ndash;0.29 in the other four. With one global <code>eps</code> a smaller radius turns the sparser groups into noise, while a larger one connects four of the five groups into a single dense region, leaving only the isolated Target segment separate (and 11 points flagged as noise even at the tuned value). This is exactly the situation in which a partitioning method is the right tool and a density-based method is not, and it justifies the choice made in Section&nbsp;5.1 on empirical rather than stylistic grounds.</p>
 
 <div class="tabwrap">
 <div class="tabcap"><b>Table 3.</b> Agreement between alternative clustering algorithms and the K-Means reference partition, in the standardised income&ndash;spending space.</div>
@@ -363,7 +364,7 @@
 </table>
 </div>
 
-<figure>
+<figure class="compact">
   <img src="../figures/fig13_segment_signature.png" alt="Segment signatures">
   <figcaption><b>Figure A1.</b> Mean age, income and spending of the five segments side by side, i.e. the "signature" a campaign designer has to work with. The two affluent segments differ by 65 points of spending at almost identical income, which is the largest behavioural gap in the data and the strongest argument for differentiated treatment.</figcaption>
 </figure>

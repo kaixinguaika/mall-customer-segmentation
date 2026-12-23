@@ -94,7 +94,7 @@ python src/build_docx.py    # -> report/report.docx
 1. **EDA** — no missing values or duplicates; income and spending are uncorrelated (*r* = 0.01), age correlates negatively with spending (*r* = −0.33); gender shows no significant difference (Welch *t*-test, *p* > 0.40, confirmed by Mann–Whitney).
 2. **Feature space** — income + spending, z-scored. Adding age *lowers* the silhouette from 0.555 to 0.417, so age is kept as a descriptive variable instead.
 3. **Model selection** — four internal indices over k = 2…10. Elbow, silhouette (0.555) and Davies–Bouldin (0.572) select k = 5; Calinski–Harabasz peaks at k = 9 and is treated as secondary because it rewards finer partitions.
-4. **Validation** — 30 bootstrap resamples (ARI 0.979) and four alternative algorithms; DBSCAN fails because cluster densities differ by a factor of ~2.5 (mean 5-NN distance 0.115 in Frugal vs 0.27–0.29 elsewhere), so one global radius cannot isolate five groups.
+4. **Validation** — 30 bootstrap resamples (ARI 0.979) and four alternative algorithms; DBSCAN fails because cluster densities differ by a factor of ~2.5 (mean 5-NN distance 0.115 in Standard vs 0.27–0.29 elsewhere), so one global radius cannot isolate five groups.
 5. **Assignment** — six classifiers reproduce the segmentation from a customer profile. The best is an RBF SVM at 97.5% CV accuracy. Because the labels are derived from two of the inputs, this accuracy is partly circular; a **demographics-only** baseline reaches 40.0%, i.e. the majority-class rate, and is reported as the honest limit.
 
 ---
